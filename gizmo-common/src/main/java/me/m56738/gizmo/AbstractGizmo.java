@@ -1,6 +1,7 @@
 package me.m56738.gizmo;
 
 import me.m56738.gizmo.api.Gizmo;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import me.m56738.gizmo.api.color.GizmoColor;
 import org.jetbrains.annotations.ApiStatus;
 import org.joml.Quaterniond;
@@ -16,6 +17,7 @@ public abstract class AbstractGizmo implements Gizmo {
     private final Vector3d offset = new Vector3d();
     private final Quaterniond rotation = new Quaterniond();
     private GizmoColor color = DEFAULT_COLOR;
+    private GizmoInterpolation interpolation = DEFAULT_INTERPOLATION;
     private boolean dirty = true;
 
     @Override
@@ -66,6 +68,19 @@ public abstract class AbstractGizmo implements Gizmo {
     public void setColor(GizmoColor color) {
         if (!Objects.equals(this.color, color)) {
             this.color = color;
+            markDirty();
+        }
+    }
+
+    @Override
+    public GizmoInterpolation getInterpolation() {
+        return interpolation;
+    }
+
+    @Override
+    public void setInterpolation(GizmoInterpolation interpolation) {
+        if (!Objects.equals(this.interpolation, interpolation)) {
+            this.interpolation = interpolation;
             markDirty();
         }
     }

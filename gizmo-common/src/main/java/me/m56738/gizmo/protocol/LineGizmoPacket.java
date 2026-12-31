@@ -1,6 +1,7 @@
 package me.m56738.gizmo.protocol;
 
 import me.m56738.gizmo.api.GizmoAxis;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import org.jetbrains.annotations.ApiStatus;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
@@ -19,6 +20,7 @@ public record LineGizmoPacket(
         Vector3dc offset,
         Quaterniondc rotation,
         int color,
+        GizmoInterpolation interpolation,
         GizmoAxis axis,
         double length,
         double width
@@ -31,6 +33,7 @@ public record LineGizmoPacket(
             Vector3dc offset,
             Quaterniondc rotation,
             int color,
+            GizmoInterpolation interpolation,
             GizmoAxis axis,
             double length,
             double width) {
@@ -39,6 +42,7 @@ public record LineGizmoPacket(
         this.offset = new Vector3d(offset);
         this.rotation = new Quaterniond(rotation);
         this.color = color;
+        this.interpolation = interpolation;
         this.axis = axis;
         this.length = length;
         this.width = width;
@@ -56,6 +60,7 @@ public record LineGizmoPacket(
         ProtocolIO.writeVector3d(out, offset);
         ProtocolIO.writeQuaterniond(out, rotation);
         out.writeInt(color);
+        ProtocolIO.writeInterpolation(out, interpolation);
         ProtocolIO.writeAxis(out, axis);
         out.writeDouble(length);
         out.writeDouble(width);
@@ -67,9 +72,10 @@ public record LineGizmoPacket(
         Vector3dc offset = ProtocolIO.readVector3d(in);
         Quaterniondc rotation = ProtocolIO.readQuaterniond(in);
         int color = in.readInt();
+        GizmoInterpolation interpolation = ProtocolIO.readInterpolation(in);
         GizmoAxis axis = ProtocolIO.readAxis(in);
         double length = in.readDouble();
         double width = in.readDouble();
-        return new LineGizmoPacket(id, position, offset, rotation, color, axis, length, width);
+        return new LineGizmoPacket(id, position, offset, rotation, color, interpolation, axis, length, width);
     }
 }

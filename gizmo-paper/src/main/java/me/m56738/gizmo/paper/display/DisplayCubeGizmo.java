@@ -26,6 +26,7 @@ import java.util.Map;
 @ApiStatus.Internal
 public class DisplayCubeGizmo extends AbstractCubeGizmo {
     public static final NamespacedKey KEY = new NamespacedKey("gizmo", "gizmo");
+    private static final int MAX_TELEPORT_DURATION = 59;
     private static final Quaterniondc IDENTITY = new Quaterniond();
     private static final Map<GizmoColor, BlockData> COLORS = new HashMap<>();
 
@@ -99,13 +100,14 @@ public class DisplayCubeGizmo extends AbstractCubeGizmo {
         entity.getPersistentDataContainer().set(KEY, PersistentDataType.BOOLEAN, true);
         entity.setBrightness(new Display.Brightness(15, 15));
         entity.setGlowing(true);
-        entity.setInterpolationDuration(3);
-        entity.setTeleportDuration(3);
         update(entity);
     }
 
     protected void update(BlockDisplay entity) {
         GizmoColor color = getColor();
+        int duration = Math.min(getInterpolation().duration(), MAX_TELEPORT_DURATION);
+        entity.setInterpolationDuration(duration);
+        entity.setTeleportDuration(duration);
         entity.setBlock(COLORS.get(color));
         entity.setGlowColorOverride(Color.fromRGB(color.asRGB()));
         entity.setTransformation(mapper.createTransformation(getOffset(), getRotation(), getScale(), IDENTITY));

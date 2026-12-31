@@ -7,6 +7,7 @@ import me.m56738.gizmo.modded.network.LineGizmoPayload;
 import me.m56738.gizmo.modded.network.PointGizmoPayload;
 import me.m56738.gizmo.modded.network.RemoveGizmoPayload;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
@@ -28,6 +29,7 @@ public class GizmoClientMod implements ClientModInitializer {
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientGizmoManager.INSTANCE.clear());
 
+        ClientTickEvents.END_LEVEL_TICK.register(level -> ClientGizmoManager.INSTANCE.tick());
         LevelRenderEvents.COLLECT_SUBMITS.register(context -> ClientGizmoManager.INSTANCE.submitGizmos(
                 context.levelState().cameraRenderState,
                 context.submitNodeCollector(),

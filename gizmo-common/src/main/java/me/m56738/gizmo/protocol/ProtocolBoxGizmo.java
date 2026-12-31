@@ -58,6 +58,7 @@ final class ProtocolBoxGizmo extends AbstractBoxGizmo implements ProtocolGizmo {
                 getOffset(),
                 getRotation(),
                 getColor().asRGB(),
+                getInterpolation(),
                 getSize(),
                 getWidth()
         );

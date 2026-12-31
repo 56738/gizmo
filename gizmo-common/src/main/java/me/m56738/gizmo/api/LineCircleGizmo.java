@@ -66,6 +66,7 @@ class LineCircleGizmo extends AbstractCircleGizmo implements CircleGizmo {
             piece.setWidth(width);
             piece.setLength(pieceLength);
             piece.setColor(getColor());
+            piece.setInterpolation(getInterpolation());
             currentAngle += pieceAngle;
         }
     }

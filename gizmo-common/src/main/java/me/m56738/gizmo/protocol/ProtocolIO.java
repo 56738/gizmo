@@ -1,6 +1,7 @@
 package me.m56738.gizmo.protocol;
 
 import me.m56738.gizmo.api.GizmoAxis;
+import me.m56738.gizmo.api.GizmoInterpolation;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -43,6 +44,20 @@ final class ProtocolIO {
 
     static Quaterniondc readQuaterniond(DataInput in) throws IOException {
         return new Quaterniond(in.readDouble(), in.readDouble(), in.readDouble(), in.readDouble());
+    }
+
+    static void writeInterpolation(DataOutput out, GizmoInterpolation interpolation) throws IOException {
+        out.writeBoolean(interpolation.stepped());
+        out.writeInt(interpolation.duration());
+    }
+
+    static GizmoInterpolation readInterpolation(DataInput in) throws IOException {
+        boolean stepped = in.readBoolean();
+        int duration = in.readInt();
+        if (duration < 0) {
+            throw new IOException("Invalid interpolation duration: " + duration);
+        }
+        return stepped ? GizmoInterpolation.stepped(duration) : GizmoInterpolation.linear(duration);
     }
 
     static void writeAxis(DataOutput out, GizmoAxis axis) throws IOException {

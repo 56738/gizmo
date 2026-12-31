@@ -1,4 +1,5 @@
 classTweaker v2 official
+accessible method net/minecraft/world/entity/Display getPosRotInterpolationDuration ()I
 accessible method net/minecraft/world/entity/Display setBillboardConstraints (Lnet/minecraft/world/entity/Display$BillboardConstraints;)V
 accessible method net/minecraft/world/entity/Display setBrightnessOverride (Lnet/minecraft/util/Brightness;)V
 accessible method net/minecraft/world/entity/Display setGlowColorOverride (I)V

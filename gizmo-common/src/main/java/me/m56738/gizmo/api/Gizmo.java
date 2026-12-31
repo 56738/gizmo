@@ -11,6 +11,7 @@ import org.jspecify.annotations.Nullable;
 @ApiStatus.NonExtendable
 public interface Gizmo {
     GizmoColor DEFAULT_COLOR = GizmoColor.WHITE;
+    GizmoInterpolation DEFAULT_INTERPOLATION = GizmoInterpolation.LINEAR;
 
     Vector3dc getPosition();
 
@@ -27,6 +28,10 @@ public interface Gizmo {
     GizmoColor getColor();
 
     void setColor(GizmoColor color);
+
+    GizmoInterpolation getInterpolation();
+
+    void setInterpolation(GizmoInterpolation interpolation);
 
     @Nullable Intersection intersect(Cursor cursor, double threshold);
 

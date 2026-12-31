@@ -15,11 +15,13 @@ import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.client.submit.RenderPhaseKeys;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 @Mod(value = GizmoMod.MOD_ID, dist = Dist.CLIENT)
 public class GizmoClientMod {
     public GizmoClientMod(IEventBus modBus) {
         modBus.addListener(this::onRegisterClientPayloads);
+        NeoForge.EVENT_BUS.addListener(this::onLevelTick);
         NeoForge.EVENT_BUS.addListener(this::onSubmitCustomGeometry);
         NeoForge.EVENT_BUS.addListener(this::onClientLoggingOut);
     }
@@ -35,6 +37,13 @@ public class GizmoClientMod {
                 (payload, context) -> ClientGizmoManager.INSTANCE.handleBox(payload.packet()));
         event.register(RemoveGizmoPayload.TYPE,
                 (payload, context) -> ClientGizmoManager.INSTANCE.handleRemove(payload.packet()));
+    }
+
+    private void onLevelTick(LevelTickEvent.Post event) {
+        // The integrated server fires this event too
+        if (event.getLevel().isClientSide()) {
+            ClientGizmoManager.INSTANCE.tick();
+        }
     }
 
     private void onSubmitCustomGeometry(SubmitCustomGeometryEvent event) {

@@ -59,5 +59,6 @@ class CubeLineGizmo extends AbstractLineGizmo {
         cube.setRotation(rotation);
         cube.setScale(scale);
         cube.setColor(color);
+        cube.setInterpolation(getInterpolation());
     }
 }

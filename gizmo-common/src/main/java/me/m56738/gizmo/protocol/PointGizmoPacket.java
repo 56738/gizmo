@@ -1,5 +1,6 @@
 package me.m56738.gizmo.protocol;
 
+import me.m56738.gizmo.api.GizmoInterpolation;
 import org.jetbrains.annotations.ApiStatus;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
@@ -18,6 +19,7 @@ public record PointGizmoPacket(
         Vector3dc offset,
         Quaterniondc rotation,
         int color,
+        GizmoInterpolation interpolation,
         double size,
         boolean billboard
 ) implements GizmoPacket {
@@ -29,6 +31,7 @@ public record PointGizmoPacket(
             Vector3dc offset,
             Quaterniondc rotation,
             int color,
+            GizmoInterpolation interpolation,
             double size,
             boolean billboard) {
         this.id = id;
@@ -36,6 +39,7 @@ public record PointGizmoPacket(
         this.offset = new Vector3d(offset);
         this.rotation = new Quaterniond(rotation);
         this.color = color;
+        this.interpolation = interpolation;
         this.size = size;
         this.billboard = billboard;
     }
@@ -52,6 +56,7 @@ public record PointGizmoPacket(
         ProtocolIO.writeVector3d(out, offset);
         ProtocolIO.writeQuaterniond(out, rotation);
         out.writeInt(color);
+        ProtocolIO.writeInterpolation(out, interpolation);
         out.writeDouble(size);
         out.writeBoolean(billboard);
     }
@@ -62,8 +67,9 @@ public record PointGizmoPacket(
         Vector3dc offset = ProtocolIO.readVector3d(in);
         Quaterniondc rotation = ProtocolIO.readQuaterniond(in);
         int color = in.readInt();
+        GizmoInterpolation interpolation = ProtocolIO.readInterpolation(in);
         double size = in.readDouble();
         boolean billboard = in.readBoolean();
-        return new PointGizmoPacket(id, position, offset, rotation, color, size, billboard);
+        return new PointGizmoPacket(id, position, offset, rotation, color, interpolation, size, billboard);
     }
 }

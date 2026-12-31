@@ -49,6 +49,7 @@ class CubePointGizmo extends AbstractPointGizmo {
         cube.setRotation(rotation);
         cube.setScale(new Vector3d(size));
         cube.setColor(getColor());
+        cube.setInterpolation(getInterpolation());
         cube.setBillboard(isBillboard());
     }
 }

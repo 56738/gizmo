@@ -32,12 +32,11 @@ public final class ClientGizmoManager {
         if (!syncLevel()) {
             return;
         }
-        long now = System.nanoTime();
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientPointGizmo point) {
-            point.update(packet, now);
+            point.update(packet);
         } else {
-            gizmos.put(packet.id(), new ClientPointGizmo(packet, now));
+            gizmos.put(packet.id(), new ClientPointGizmo(packet));
         }
     }
 
@@ -45,12 +44,11 @@ public final class ClientGizmoManager {
         if (!syncLevel()) {
             return;
         }
-        long now = System.nanoTime();
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientLineGizmo line) {
-            line.update(packet, now);
+            line.update(packet);
         } else {
-            gizmos.put(packet.id(), new ClientLineGizmo(packet, now));
+            gizmos.put(packet.id(), new ClientLineGizmo(packet));
         }
     }
 
@@ -58,12 +56,11 @@ public final class ClientGizmoManager {
         if (!syncLevel()) {
             return;
         }
-        long now = System.nanoTime();
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientCircleGizmo circle) {
-            circle.update(packet, now);
+            circle.update(packet);
         } else {
-            gizmos.put(packet.id(), new ClientCircleGizmo(packet, now));
+            gizmos.put(packet.id(), new ClientCircleGizmo(packet));
         }
     }
 
@@ -71,12 +68,11 @@ public final class ClientGizmoManager {
         if (!syncLevel()) {
             return;
         }
-        long now = System.nanoTime();
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientBoxGizmo box) {
-            box.update(packet, now);
+            box.update(packet);
         } else {
-            gizmos.put(packet.id(), new ClientBoxGizmo(packet, now));
+            gizmos.put(packet.id(), new ClientBoxGizmo(packet));
         }
     }
 
@@ -87,6 +83,13 @@ public final class ClientGizmoManager {
     public void clear() {
         gizmos.clear();
         currentLevel = null;
+    }
+
+    /**
+     * Advances the interpolation of all gizmos. Called once per level tick.
+     */
+    public void tick() {
+        gizmos.values().forEach(ClientGizmo::tick);
     }
 
     /**
@@ -101,11 +104,11 @@ public final class ClientGizmoManager {
         if (!syncLevel() || gizmos.isEmpty()) {
             return;
         }
-        long now = System.nanoTime();
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
         GizmoBatch batch = new GizmoBatch(camera);
         for (ClientGizmo gizmo : gizmos.values()) {
             batch.nextGizmo();
-            gizmo.emit(batch, now);
+            gizmo.emit(batch, partialTick);
         }
         batch.submit(collector, alwaysOnTopPhase);
     }

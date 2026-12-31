@@ -58,6 +58,7 @@ final class ProtocolPointGizmo extends AbstractPointGizmo implements ProtocolGiz
                 getOffset(),
                 getRotation(),
                 getColor().asRGB(),
+                getInterpolation(),
                 getSize(),
                 isBillboard()
         );

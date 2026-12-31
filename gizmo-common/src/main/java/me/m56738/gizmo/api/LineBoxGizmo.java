@@ -81,6 +81,7 @@ class LineBoxGizmo extends AbstractBoxGizmo {
                     .add(offset));
             line.setRotation(rotation);
             line.setColor(color);
+            line.setInterpolation(getInterpolation());
             line.setWidth(width);
             line.setLength(info.axis.direction().dot(size) + width);
         }

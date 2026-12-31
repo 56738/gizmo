@@ -91,13 +91,14 @@ public class ServerDisplayCubeGizmo extends AbstractCubeGizmo implements ServerE
     protected void configure(BlockDisplay entity) {
         entity.setBrightnessOverride(Brightness.FULL_BRIGHT);
         entity.setGlowingTag(true);
-        entity.setTransformationInterpolationDuration(3);
-        entity.setPosRotInterpolationDuration(3);
     }
 
     protected void update(BlockDisplay entity) {
         Vector3dc position = getPosition();
         GizmoColor color = getColor();
+        int duration = getInterpolation().duration();
+        entity.setTransformationInterpolationDuration(duration);
+        entity.setPosRotInterpolationDuration(duration);
         entity.setPos(position.x(), position.y(), position.z());
         entity.setBlockState(COLORS.get(color));
         entity.setGlowColorOverride(color.asRGB());

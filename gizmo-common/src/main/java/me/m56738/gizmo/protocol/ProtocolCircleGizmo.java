@@ -58,6 +58,7 @@ final class ProtocolCircleGizmo extends AbstractCircleGizmo implements ProtocolG
                 getOffset(),
                 getRotation(),
                 getColor().asRGB(),
+                getInterpolation(),
                 getAxis(),
                 getRadius(),
                 getWidth()

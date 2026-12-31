@@ -58,6 +58,7 @@ final class ProtocolLineGizmo extends AbstractLineGizmo implements ProtocolGizmo
                 getOffset(),
                 getRotation(),
                 getColor().asRGB(),
+                getInterpolation(),
                 getAxis(),
                 getLength(),
                 getWidth()
