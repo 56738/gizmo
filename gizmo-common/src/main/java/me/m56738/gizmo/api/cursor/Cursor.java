@@ -1,32 +1,31 @@
 package me.m56738.gizmo.api.cursor;
 
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniondc;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 @ApiStatus.NonExtendable
 public interface Cursor {
-    static @NotNull Cursor of(@NotNull Vector3dc origin, @NotNull Vector3dc direction, double length) {
+    static Cursor of(Vector3dc origin, Vector3dc direction, double length) {
         return new RayCursor(origin, direction, length);
     }
 
-    static @NotNull Cursor of(@NotNull Vector3dc origin, @NotNull Vector3dc end) {
+    static Cursor of(Vector3dc origin, Vector3dc end) {
         return new RayCursor(origin, end);
     }
 
-    @Nullable Intersection intersectPoint(@NotNull Vector3dc position, double threshold);
+    @Nullable Intersection intersectPoint(Vector3dc position, double threshold);
 
-    @Nullable Intersection intersectLine(@NotNull Vector3dc start, @NotNull Vector3dc end, double threshold);
+    @Nullable Intersection intersectLine(Vector3dc start, Vector3dc end, double threshold);
 
-    @Nullable Intersection intersectPlane(@NotNull Vector3dc point, @NotNull Vector3dc normal);
+    @Nullable Intersection intersectPlane(Vector3dc point, Vector3dc normal);
 
-    @Nullable Intersection intersectPlane(@NotNull Vector3dc point, @NotNull Vector3dc normal, double range);
+    @Nullable Intersection intersectPlane(Vector3dc point, Vector3dc normal, double range);
 
-    @Nullable Intersection intersectBox(@NotNull Vector3dc min, @NotNull Vector3dc max);
+    @Nullable Intersection intersectBox(Vector3dc min, Vector3dc max);
 
-    @Nullable Intersection intersectBox(@NotNull Vector3dc min, @NotNull Vector3dc max, @NotNull Vector3dc center, @NotNull Quaterniondc rotation);
+    @Nullable Intersection intersectBox(Vector3dc min, Vector3dc max, Vector3dc center, Quaterniondc rotation);
 
-    @Nullable Intersection intersectCircle(@NotNull Vector3dc center, @NotNull Vector3dc axis, double radius, double threshold);
+    @Nullable Intersection intersectCircle(Vector3dc center, Vector3dc axis, double radius, double threshold);
 }

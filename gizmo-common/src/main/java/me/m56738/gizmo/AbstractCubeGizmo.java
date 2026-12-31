@@ -4,10 +4,9 @@ import me.m56738.gizmo.api.cursor.Cursor;
 import me.m56738.gizmo.api.cursor.Intersection;
 import me.m56738.gizmo.cube.CubeGizmo;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -17,12 +16,12 @@ public abstract class AbstractCubeGizmo extends AbstractGizmo implements CubeGiz
     private boolean billboard = DEFAULT_BILLBOARD;
 
     @Override
-    public @NotNull Vector3dc getScale() {
+    public Vector3dc getScale() {
         return scale;
     }
 
     @Override
-    public void setScale(@NotNull Vector3dc scale) {
+    public void setScale(Vector3dc scale) {
         if (!Objects.equals(this.scale, scale)) {
             this.scale.set(scale);
             markDirty();
@@ -43,7 +42,7 @@ public abstract class AbstractCubeGizmo extends AbstractGizmo implements CubeGiz
     }
 
     @Override
-    public @Nullable Intersection intersect(@NotNull Cursor cursor, double threshold) {
+    public @Nullable Intersection intersect(Cursor cursor, double threshold) {
         return null;
     }
 }

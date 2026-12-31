@@ -1,0 +1,30 @@
+package me.m56738.gizmo.paper.display;
+
+import me.m56738.gizmo.cube.CubeGizmo;
+import me.m56738.gizmo.cube.CubeGizmoFactory;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.ApiStatus;
+
+@ApiStatus.Internal
+public class DisplayCubeGizmoFactory implements CubeGizmoFactory {
+    private final Player player;
+    private final Plugin plugin;
+    private final JOMLMapper mapper;
+
+    public DisplayCubeGizmoFactory(Player player, Plugin plugin, JOMLMapper mapper) {
+        this.player = player;
+        this.plugin = plugin;
+        this.mapper = mapper;
+    }
+
+    @Override
+    public CubeGizmo createCube() {
+        return new DisplayCubeGizmo(player, plugin, mapper);
+    }
+
+    @Override
+    public boolean isVisibleThroughWalls() {
+        return true;
+    }
+}

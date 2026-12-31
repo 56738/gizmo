@@ -5,9 +5,8 @@ import me.m56738.gizmo.api.LineGizmo;
 import me.m56738.gizmo.api.cursor.Cursor;
 import me.m56738.gizmo.api.cursor.Intersection;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -18,12 +17,12 @@ public abstract class AbstractLineGizmo extends AbstractGizmo implements LineGiz
     private double width = DEFAULT_WIDTH;
 
     @Override
-    public @NotNull GizmoAxis getAxis() {
+    public GizmoAxis getAxis() {
         return axis;
     }
 
     @Override
-    public void setAxis(@NotNull GizmoAxis axis) {
+    public void setAxis(GizmoAxis axis) {
         if (!Objects.equals(this.axis, axis)) {
             this.axis = axis;
             markDirty();
@@ -57,7 +56,7 @@ public abstract class AbstractLineGizmo extends AbstractGizmo implements LineGiz
     }
 
     @Override
-    public @Nullable Intersection intersect(@NotNull Cursor cursor, double threshold) {
+    public @Nullable Intersection intersect(Cursor cursor, double threshold) {
         Vector3d start = getPosition().add(getOffset(), new Vector3d());
         Vector3d end = getAxis().direction().mul(getLength(), new Vector3d()).rotate(getRotation()).add(start);
         return cursor.intersectLine(start, end, threshold);

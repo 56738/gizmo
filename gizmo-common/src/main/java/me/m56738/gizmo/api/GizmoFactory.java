@@ -1,17 +1,16 @@
 package me.m56738.gizmo.api;
 
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface GizmoFactory {
-    @NotNull PointGizmo createPoint();
+    PointGizmo createPoint();
 
-    @NotNull LineGizmo createLine();
+    LineGizmo createLine();
 
-    @NotNull CircleGizmo createCircle();
+    CircleGizmo createCircle();
 
-    @NotNull BoxGizmo createBox();
+    BoxGizmo createBox();
 
     boolean isVisibleThroughWalls();
 }

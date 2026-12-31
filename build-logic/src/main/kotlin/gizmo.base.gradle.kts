@@ -5,15 +5,7 @@ plugins {
 
 group = "me.m56738.gizmo"
 
-repositories {
-    maven("https://repo.papermc.io/repository/maven-public")
-}
-
 tasks {
-    withType<JavaCompile>().configureEach {
-        options.release.set(8)
-    }
-
     javadoc {
         (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:all,-missing", "-quiet")
     }
@@ -23,7 +15,7 @@ java {
     withJavadocJar()
     withSourcesJar()
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 

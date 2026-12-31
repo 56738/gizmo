@@ -1,14 +1,13 @@
 package me.m56738.gizmo.api.cursor;
 
 import me.m56738.gizmo.intersection.SimpleIntersection;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Intersectiond;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector2d;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 class RayCursor implements Cursor {
     private final Vector3dc origin;
@@ -16,14 +15,14 @@ class RayCursor implements Cursor {
     private final Vector3dc end;
     private final double length;
 
-    RayCursor(@NotNull Vector3dc origin, @NotNull Vector3dc direction, double length) {
+    RayCursor(Vector3dc origin, Vector3dc direction, double length) {
         this.origin = new Vector3d(origin);
         this.direction = new Vector3d(direction).normalize();
         this.end = new Vector3d(this.origin).fma(length, this.direction);
         this.length = length;
     }
 
-    RayCursor(@NotNull Vector3dc origin, @NotNull Vector3dc end) {
+    RayCursor(Vector3dc origin, Vector3dc end) {
         this.origin = new Vector3d(origin);
         this.end = new Vector3d(end);
         this.direction = new Vector3d(this.end).sub(this.origin).normalize();
@@ -31,7 +30,7 @@ class RayCursor implements Cursor {
     }
 
     @Override
-    public @Nullable Intersection intersectPoint(@NotNull Vector3dc position, double threshold) {
+    public @Nullable Intersection intersectPoint(Vector3dc position, double threshold) {
         Vector3d cursorPoint = new Vector3d();
         Intersectiond.findClosestPointOnLineSegment(
                 origin.x(),
@@ -54,7 +53,7 @@ class RayCursor implements Cursor {
     }
 
     @Override
-    public @Nullable Intersection intersectLine(@NotNull Vector3dc start, @NotNull Vector3dc end, double threshold) {
+    public @Nullable Intersection intersectLine(Vector3dc start, Vector3dc end, double threshold) {
         Vector3d cursorPoint = new Vector3d();
         Vector3d linePoint = new Vector3d();
         double distanceSquared = Intersectiond.findClosestPointsLineSegments(
@@ -81,12 +80,12 @@ class RayCursor implements Cursor {
     }
 
     @Override
-    public @Nullable Intersection intersectPlane(@NotNull Vector3dc point, @NotNull Vector3dc normal) {
+    public @Nullable Intersection intersectPlane(Vector3dc point, Vector3dc normal) {
         return intersectPlane(point, normal, length);
     }
 
     @Override
-    public @Nullable Intersection intersectPlane(@NotNull Vector3dc point, @NotNull Vector3dc normal, double range) {
+    public @Nullable Intersection intersectPlane(Vector3dc point, Vector3dc normal, double range) {
         double t = Intersectiond.intersectRayPlane(
                 origin,
                 direction,
@@ -111,7 +110,7 @@ class RayCursor implements Cursor {
     }
 
     @Override
-    public @Nullable Intersection intersectBox(@NotNull Vector3dc min, @NotNull Vector3dc max) {
+    public @Nullable Intersection intersectBox(Vector3dc min, Vector3dc max) {
         Vector2d result = new Vector2d();
         int status = Intersectiond.intersectLineSegmentAab(origin, end, min, max, result);
         if (status != Intersectiond.OUTSIDE) {
@@ -122,7 +121,7 @@ class RayCursor implements Cursor {
     }
 
     @Override
-    public @Nullable Intersection intersectBox(@NotNull Vector3dc min, @NotNull Vector3dc max, @NotNull Vector3dc center, @NotNull Quaterniondc rotation) {
+    public @Nullable Intersection intersectBox(Vector3dc min, Vector3dc max, Vector3dc center, Quaterniondc rotation) {
         if (rotation.equals(0.0, 0.0, 0.0, 1.0)) {
             return intersectBox(min, max);
         }
@@ -141,7 +140,7 @@ class RayCursor implements Cursor {
     }
 
     @Override
-    public @Nullable Intersection intersectCircle(@NotNull Vector3dc center, @NotNull Vector3dc axis, double radius, double threshold) {
+    public @Nullable Intersection intersectCircle(Vector3dc center, Vector3dc axis, double radius, double threshold) {
         Intersection intersection = intersectPlane(center, axis);
         if (intersection == null) {
             return null;

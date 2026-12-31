@@ -4,10 +4,9 @@ import me.m56738.gizmo.api.BoxGizmo;
 import me.m56738.gizmo.api.cursor.Cursor;
 import me.m56738.gizmo.api.cursor.Intersection;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -17,12 +16,12 @@ public abstract class AbstractBoxGizmo extends AbstractGizmo implements BoxGizmo
     private double width = DEFAULT_WIDTH;
 
     @Override
-    public @NotNull Vector3dc getSize() {
+    public Vector3dc getSize() {
         return size;
     }
 
     @Override
-    public void setSize(@NotNull Vector3dc size) {
+    public void setSize(Vector3dc size) {
         if (!Objects.equals(this.size, size)) {
             this.size.set(size);
             markDirty();
@@ -43,7 +42,7 @@ public abstract class AbstractBoxGizmo extends AbstractGizmo implements BoxGizmo
     }
 
     @Override
-    public @Nullable Intersection intersect(@NotNull Cursor cursor, double threshold) {
+    public @Nullable Intersection intersect(Cursor cursor, double threshold) {
         Vector3d center = getPosition().add(getOffset(), new Vector3d());
         Vector3d min = center.fma(-0.5, getSize(), new Vector3d());
         Vector3d max = center.fma(0.5, getSize(), new Vector3d());

@@ -6,28 +6,27 @@ import me.m56738.gizmo.api.GizmoFactory;
 import me.m56738.gizmo.api.LineGizmo;
 import me.m56738.gizmo.api.PointGizmo;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.Internal
 public interface CubeGizmoFactory extends GizmoFactory {
-    @NotNull CubeGizmo createCube();
+    CubeGizmo createCube();
 
     @Override
-    default @NotNull PointGizmo createPoint() {
+    default PointGizmo createPoint() {
         return new CubePointGizmo(createCube());
     }
 
     @Override
-    default @NotNull LineGizmo createLine() {
+    default LineGizmo createLine() {
         return new CubeLineGizmo(createCube());
     }
 
     @Override
-    default @NotNull CircleGizmo createCircle() {
+    default CircleGizmo createCircle() {
         return CircleGizmo.of(16, this::createLine);
     }
 
-    default @NotNull BoxGizmo createBox() {
+    default BoxGizmo createBox() {
         return BoxGizmo.of(this::createLine);
     }
 }

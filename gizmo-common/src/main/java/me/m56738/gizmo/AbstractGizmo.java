@@ -3,7 +3,6 @@ package me.m56738.gizmo;
 import me.m56738.gizmo.api.Gizmo;
 import me.m56738.gizmo.api.color.GizmoColor;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Quaterniond;
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
@@ -20,12 +19,12 @@ public abstract class AbstractGizmo implements Gizmo {
     private boolean dirty = true;
 
     @Override
-    public @NotNull Vector3dc getPosition() {
+    public Vector3dc getPosition() {
         return position;
     }
 
     @Override
-    public void setPosition(@NotNull Vector3dc position) {
+    public void setPosition(Vector3dc position) {
         if (!Objects.equals(this.position, position)) {
             this.position.set(position);
             markDirty();
@@ -33,12 +32,12 @@ public abstract class AbstractGizmo implements Gizmo {
     }
 
     @Override
-    public @NotNull Vector3dc getOffset() {
+    public Vector3dc getOffset() {
         return offset;
     }
 
     @Override
-    public void setOffset(@NotNull Vector3dc offset) {
+    public void setOffset(Vector3dc offset) {
         if (!Objects.equals(this.offset, offset)) {
             this.offset.set(offset);
             markDirty();
@@ -46,12 +45,12 @@ public abstract class AbstractGizmo implements Gizmo {
     }
 
     @Override
-    public @NotNull Quaterniondc getRotation() {
+    public Quaterniondc getRotation() {
         return rotation;
     }
 
     @Override
-    public void setRotation(@NotNull Quaterniondc rotation) {
+    public void setRotation(Quaterniondc rotation) {
         if (!Objects.equals(this.rotation, rotation)) {
             this.rotation.set(rotation);
             markDirty();
@@ -59,12 +58,12 @@ public abstract class AbstractGizmo implements Gizmo {
     }
 
     @Override
-    public @NotNull GizmoColor getColor() {
+    public GizmoColor getColor() {
         return color;
     }
 
     @Override
-    public void setColor(@NotNull GizmoColor color) {
+    public void setColor(GizmoColor color) {
         if (!Objects.equals(this.color, color)) {
             this.color = color;
             markDirty();
