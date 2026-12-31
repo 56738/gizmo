@@ -6,6 +6,10 @@ plugins {
 group = "me.m56738.gizmo"
 
 tasks {
+    test {
+        useJUnitPlatform()
+        workingDir = temporaryDir // Minecraft creates a logs directory
+    }
     javadoc {
         (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:all,-missing", "-quiet")
     }
