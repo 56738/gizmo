@@ -114,7 +114,7 @@ class RayCursor implements Cursor {
         Vector2d result = new Vector2d();
         int status = Intersectiond.intersectLineSegmentAab(origin, end, min, max, result);
         if (status != Intersectiond.OUTSIDE) {
-            return new SimpleIntersection(origin.fma(result.x, direction, new Vector3d()));
+            return new SimpleIntersection(getSegmentPoint(result.x));
         } else {
             return null;
         }
@@ -133,10 +133,14 @@ class RayCursor implements Cursor {
         Vector2d result = new Vector2d();
         int status = Intersectiond.intersectLineSegmentAab(relativeOrigin, relativeEnd, min, max, result);
         if (status != Intersectiond.OUTSIDE) {
-            return new SimpleIntersection(origin.fma(result.x, direction, new Vector3d()));
+            return new SimpleIntersection(getSegmentPoint(result.x));
         } else {
             return null;
         }
+    }
+
+    private Vector3d getSegmentPoint(double fraction) {
+        return origin.fma(Math.max(fraction, 0) * length, direction, new Vector3d());
     }
 
     @Override
