@@ -6,12 +6,10 @@ import me.m56738.gizmo.protocol.LineGizmoPacket;
 import me.m56738.gizmo.protocol.PointGizmoPacket;
 import me.m56738.gizmo.protocol.RemoveGizmoPacket;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.submit.SubmitNode;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import org.jetbrains.annotations.ApiStatus;
-import org.jspecify.annotations.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -23,15 +21,11 @@ public final class ClientGizmoManager {
     public static final ClientGizmoManager INSTANCE = new ClientGizmoManager();
 
     private final Map<UUID, ClientGizmo> gizmos = new LinkedHashMap<>();
-    private @Nullable ClientLevel currentLevel;
 
     private ClientGizmoManager() {
     }
 
     public void handlePoint(PointGizmoPacket packet) {
-        if (!syncLevel()) {
-            return;
-        }
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientPointGizmo point) {
             point.update(packet);
@@ -41,9 +35,6 @@ public final class ClientGizmoManager {
     }
 
     public void handleLine(LineGizmoPacket packet) {
-        if (!syncLevel()) {
-            return;
-        }
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientLineGizmo line) {
             line.update(packet);
@@ -53,9 +44,6 @@ public final class ClientGizmoManager {
     }
 
     public void handleCircle(CircleGizmoPacket packet) {
-        if (!syncLevel()) {
-            return;
-        }
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientCircleGizmo circle) {
             circle.update(packet);
@@ -65,9 +53,6 @@ public final class ClientGizmoManager {
     }
 
     public void handleBox(BoxGizmoPacket packet) {
-        if (!syncLevel()) {
-            return;
-        }
         ClientGizmo existing = gizmos.get(packet.id());
         if (existing instanceof ClientBoxGizmo box) {
             box.update(packet);
@@ -82,7 +67,6 @@ public final class ClientGizmoManager {
 
     public void clear() {
         gizmos.clear();
-        currentLevel = null;
     }
 
     /**
@@ -101,7 +85,7 @@ public final class ClientGizmoManager {
      */
     public void submitGizmos(
             CameraRenderState camera, SubmitNodeCollector collector, Consumer<SubmitNode> alwaysOnTopPhase) {
-        if (!syncLevel() || gizmos.isEmpty()) {
+        if (gizmos.isEmpty()) {
             return;
         }
         float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
@@ -111,14 +95,5 @@ public final class ClientGizmoManager {
             gizmo.emit(batch, partialTick);
         }
         batch.submit(collector, alwaysOnTopPhase);
-    }
-
-    private boolean syncLevel() {
-        ClientLevel level = Minecraft.getInstance().level;
-        if (level != currentLevel) {
-            gizmos.clear();
-            currentLevel = level;
-        }
-        return level != null;
     }
 }

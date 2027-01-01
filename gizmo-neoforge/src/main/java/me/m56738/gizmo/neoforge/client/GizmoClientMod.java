@@ -23,6 +23,7 @@ public class GizmoClientMod {
         modBus.addListener(this::onRegisterClientPayloads);
         NeoForge.EVENT_BUS.addListener(this::onLevelTick);
         NeoForge.EVENT_BUS.addListener(this::onSubmitCustomGeometry);
+        NeoForge.EVENT_BUS.addListener(this::onClientLoggingIn);
         NeoForge.EVENT_BUS.addListener(this::onClientLoggingOut);
     }
 
@@ -51,6 +52,10 @@ public class GizmoClientMod {
                 event.getLevelRenderState().cameraRenderState,
                 event.getSubmitNodeCollector(),
                 node -> event.getSubmitNodeCollector().submitSpecial(RenderPhaseKeys.ALWAYS_ON_TOP, node));
+    }
+
+    private void onClientLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+        ClientGizmoManager.INSTANCE.clear();
     }
 
     private void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {

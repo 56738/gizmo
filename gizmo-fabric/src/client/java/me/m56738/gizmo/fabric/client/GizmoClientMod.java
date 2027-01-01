@@ -27,6 +27,7 @@ public class GizmoClientMod implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(RemoveGizmoPayload.TYPE,
                 (payload, context) -> ClientGizmoManager.INSTANCE.handleRemove(payload.packet()));
 
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> ClientGizmoManager.INSTANCE.clear());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientGizmoManager.INSTANCE.clear());
 
         ClientTickEvents.END_LEVEL_TICK.register(level -> ClientGizmoManager.INSTANCE.tick());
