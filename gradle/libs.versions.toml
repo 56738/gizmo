@@ -1,5 +1,6 @@
 [versions]
 annotations = "26.1.0"
+fabric-api = "0.170.0+26.4.1"
 fabric-loader = "0.20.1"
 joml = "1.10.8"
 jspecify = "1.0.1"
@@ -13,6 +14,7 @@ resource-factory = "1.5.0"
 
 [libraries]
 annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 joml = { module = "org.joml:joml", version.ref = "joml" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }

@@ -15,12 +15,6 @@ plugins {
 }
 
 dependencyResolutionManagement {
-    versionCatalogs {
-        create("fabricApiLibs") {
-            from("net.fabricmc.fabric-api:fabric-api-catalog:0.170.0+26.4.1")
-        }
-    }
-
     repositories {
         maven("https://repo.papermc.io/repository/maven-public")
     }

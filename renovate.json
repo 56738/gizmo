@@ -10,7 +10,7 @@
   "ignoreDeps": [
     "com.mojang:minecraft",
     "io.papermc.paper:paper-api",
-    "net.fabricmc.fabric-api:fabric-api-catalog",
+    "net.fabricmc.fabric-api:fabric-api",
     "net.fabricmc:fabric-loader",
     "net.neoforged:neoforge",
     "net.neoforged:neoform"
