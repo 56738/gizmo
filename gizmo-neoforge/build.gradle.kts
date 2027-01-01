@@ -16,7 +16,7 @@ neoForge {
 }
 
 dependencies {
-    implementation(project(":gizmo-modded"))
+    api(project(":gizmo-modded"))
     accessTransformers(project(":gizmo-modded"))
     jarJar(project(":gizmo-modded"))
     jarJar(project(":gizmo-common"))
@@ -44,7 +44,12 @@ neoForgeModsToml {
         description = "Gizmo utility library"
         dependencies {
             required("neoforge", "[${libs.versions.neoforge.get()},)")
-            required("minecraft", versionRange = libs.versions.minecraft.get())
+            required("minecraft", versionRange = minecraftVersionRange(libs.versions.minecraft.get()))
         }
     }
+}
+
+fun minecraftVersionRange(version: String): String {
+    val (major, minor) = version.split(".").map { it.toInt() }
+    return "[$version,$major.${minor + 1})"
 }
