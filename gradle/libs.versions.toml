@@ -1,5 +1,5 @@
 [versions]
-annotations = "24.0.0"
+annotations = "26.1.0"
 fabric-loader = "0.20.1"
 joml = "1.10.8"
 jspecify = "1.0.1"
